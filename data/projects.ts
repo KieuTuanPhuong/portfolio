@@ -29,6 +29,7 @@ export const projects: Project[] = [
   {
     slug: "maivietland",
     name: "MaiVietLand",
+    logo: "/work/maivietland/logo.svg",
     period: "Sep 2025 – Present",
     client: "Glinteco client (real-estate exchange)",
     role: "Full-Stack Developer",
@@ -89,6 +90,7 @@ export const projects: Project[] = [
   {
     slug: "parrot-ai",
     name: "Parrot AI",
+    logo: "/work/parrot-ai/logo.svg",
     period: "Mar 2025 – Jun 2025",
     client: "Glinteco client (AI-powered English learning)",
     role: "Core Frontend Developer",
@@ -149,6 +151,7 @@ export const projects: Project[] = [
   {
     slug: "glinteco-website",
     name: "Glinteco Website",
+    logo: "/work/glinteco-website/logo.svg",
     period: "Mar 2026 – Oct 2026",
     client: "Glinteco (in-house)",
     role: "Full-Stack Developer",
@@ -176,6 +179,7 @@ export const projects: Project[] = [
   {
     slug: "junn",
     name: "Jünn",
+    logo: "/work/junn/logo.png",
     period: "Jun 2026 – Sep 2026",
     client: "Glinteco client (3D render & property marketing studio)",
     role: "Frontend Developer",
@@ -203,6 +207,7 @@ export const projects: Project[] = [
   {
     slug: "holisticvn",
     name: "HolisticVN",
+    logo: "/work/holisticvn/logo.svg",
     period: "Apr 2026 – Aug 2026",
     client: "Glinteco client (Sydney care provider)",
     role: "Full-Stack Developer",
@@ -228,6 +233,7 @@ export const projects: Project[] = [
   {
     slug: "pirc-ai",
     name: "Pirc AI",
+    logo: "/work/pirc-ai/logo.svg",
     period: "Nov 2024 – Oct 2025",
     client: "Glinteco client (US construction estimation SaaS)",
     role: "Frontend Developer",
@@ -255,6 +261,7 @@ export const projects: Project[] = [
   {
     slug: "endeverous",
     name: "Endeverous",
+    logo: "/work/endeverous/logo.svg",
     period: "Jul 2024 – Nov 2024",
     client: "Glinteco client (tech industry social network)",
     role: "Frontend Developer",
@@ -283,6 +290,7 @@ export const projects: Project[] = [
   {
     slug: "eir",
     name: "EIR",
+    logo: "/work/eir/logo.png",
     period: "Apr 2024 – May 2024",
     client: "Glinteco client (Japanese medical tourism group)",
     role: "Full-Stack Developer",
@@ -313,6 +321,7 @@ export const projects: Project[] = [
   {
     slug: "vietplastic",
     name: "Vietplastic",
+    logo: "/work/vietplastic/logo.png",
     period: "Jan 2026 – Mar 2026",
     client: "Glinteco client (plastic packaging manufacturer)",
     role: "Full-Stack Developer",
@@ -339,6 +348,7 @@ export const projects: Project[] = [
   {
     slug: "wsps",
     name: "Western Sydney Piano School",
+    logo: "/work/wsps/logo.png",
     period: "Jan 2026 – Mar 2026",
     client: "Glinteco client (Sydney music school)",
     role: "Full-Stack Developer",
@@ -403,6 +413,7 @@ export const projects: Project[] = [
   {
     slug: "luxe-paradise",
     name: "Luxe Paradise Hospitality",
+    logo: "/work/luxe-paradise/logo.svg",
     period: "2023",
     client: "Glinteco client (Hanoi hotel chain)",
     role: "Full-Stack Developer",
@@ -437,6 +448,7 @@ export const projects: Project[] = [
   {
     slug: "john-lloyd",
     name: "John Lloyd Design Portfolio",
+    logo: "/work/john-lloyd/logo.png",
     period: "Sep 2024 – Sep 2025",
     client: "Glinteco client (product design leader)",
     role: "Frontend Developer",

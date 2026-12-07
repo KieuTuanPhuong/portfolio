@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { Logo } from "@/components/Logo";
 import { StackChips } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
+import { profile, siteUrl } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 // Every slug is prerendered, so blocking on a small static payload is fine.
@@ -14,12 +16,30 @@ export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/work/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: project.name, description: project.summary } : {};
+  if (!project) return {};
+
+  const title = `${project.name} case study (${project.stack.slice(0, 2).join(", ")})`;
+  const description = `${project.summary} ${project.role}, ${project.period}. Stack: ${project.stack.join(", ")}.`;
+  const url = `/work/${slug}`;
+  // Share image is the project's first screenshot; the site-wide one when it has none.
+  const [cover] = project.images;
+  const images = cover
+    ? [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }]
+    : (await parent).openGraph?.images;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "article", url, title, description, siteName: profile.name, images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
@@ -29,6 +49,29 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CreativeWork",
+              name: project.name,
+              description: project.summary,
+              url: `${siteUrl}/work/${slug}`,
+              image: project.images.map((img) => siteUrl + img.src),
+              keywords: project.stack.join(", "),
+              author: { "@type": "Person", name: profile.name, url: siteUrl },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Work", item: `${siteUrl}/#work` },
+                { "@type": "ListItem", position: 2, name: project.name },
+              ],
+            },
+          ],
+        }}
+      />
       <header className="pt-10 pb-10 sm:pt-16">
         <Link href="/#work" className="text-sm text-muted hover:underline">
           ← All work

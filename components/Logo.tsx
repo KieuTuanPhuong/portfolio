@@ -17,7 +17,8 @@ export function Logo({
         alt=""
         width={56}
         height={56}
-        className={`${className} shrink-0 rounded-md object-contain`}
+        // White tile: dark marks stay visible in dark mode.
+        className={`${className} shrink-0 rounded-md bg-white object-contain p-1`}
       />
     );
   }

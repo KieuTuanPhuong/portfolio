@@ -1,7 +1,11 @@
 import { ProjectCard, StackChips } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
-import { profile } from "@/data/profile";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { profile, siteUrl } from "@/data/profile";
 import { projects } from "@/data/projects";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const button =
   "inline-flex h-11 items-center rounded-full border border-line px-5 font-medium hover:border-muted";
@@ -9,6 +13,17 @@ const button =
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: profile.name,
+          jobTitle: profile.title,
+          url: siteUrl,
+          sameAs: [profile.github, profile.linkedin],
+          knowsAbout: profile.stack.flatMap((group) => group.items),
+        }}
+      />
       <header className="py-16 sm:py-24">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
           {profile.name}
